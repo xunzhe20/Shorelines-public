@@ -1,0 +1,4 @@
+# Every file is checked for a newer version on each visit; unchanged ones are not downloaded again.
+# Do not mark /assets/ as immutable: while a new version is going out a file can answer "not found" for a moment, and browsers would remember that for as long as the rule says.
+/*
+  Cache-Control: public, max-age=0, must-revalidate

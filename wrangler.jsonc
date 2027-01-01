@@ -1,0 +1,7 @@
+{
+  // Cloudflare serves the finished game from here. Every push to main builds and updates it.
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "shoreline",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

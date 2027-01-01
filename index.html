@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shorelines, by Glen Ang</title>
+<meta name="description" content="A small walkable shoreline by Glen Ang: a field camp beside a half-drowned town, and the way into his portfolio.">
+<meta name="robots" content="noindex"><!-- Search engines should list the portfolio's own address, not this one. -->
+<meta property="og:title" content="Shorelines, by Glen Ang">
+<meta property="og:description" content="A small walkable shoreline, and the way into a portfolio.">
+<meta property="og:image" content="https://shoreline.glenang.workers.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<script>
+// For a few seconds after an update a file can be missing. The page then tries again by itself, three times at most.
+addEventListener('error', function (e) { var t = e.target, k = 'shoreline-again'; if (!t || !/^(SCRIPT|LINK)$/.test(t.tagName)) return; try { var n = +sessionStorage.getItem(k) || 0; if (n > 2) return; sessionStorage.setItem(k, n + 1); setTimeout(function () { location.reload() }, 2500) } catch (x) {} }, true)
+</script>
+<script>
+// Asks for the big model files right away, next to the program instead of after it.
+if (self.DecompressionStream) { window.early = {}; ['height.bin', 'masks.bin', 'kit.glb', 'stations.glb', 'creatures.bin', 'ruin.bin', 'settle.bin'].forEach(function (n) { (early[n] = fetch('world/' + n + '.z')).catch(function () {}) }) }
+</script>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A walkable mangrove shoreline. Use the arrow keys or WASD to walk."></canvas>
+<div id="tags"></div>
+<div id="hud"></div>
+<div id="reader"></div>
+<header>
+  <span class="name">GLEN ANG</span>
+  <nav>
+    <button id="archive" type="button">Access Tablet</button>
+    <a id="web" href="https://glenang.com/landing-page">To Web Portfolio</a>
+    <button id="more" type="button" aria-expanded="false" aria-controls="options">Options</button>
+  </nav>
+</header>
+<div id="options">
+  <button id="sound" type="button"><span>Sound</span><b>On</b></button>
+  <button id="light" type="button"><span>Time of Day</span><b>Dusk</b></button>
+  <button id="tide" type="button"><span>Tide</span><b>Low</b></button>
+  <button id="finds" type="button"><span>Achievements</span><b>0</b></button>
+  <button id="shoot" type="button" class="phone"><span>Open Camera</span></button>
+  <button id="places" type="button" class="phone"><span>Show Map</span></button>
+  <button id="again" type="button" class="phone"><span>Return to Start</span></button>
+</div>
+<p id="hint" class="glass" role="status"></p>
+<div id="cover">
+  <p id="status">Loading Shorelines</p>
+  <progress id="bar" max="1" value="0" aria-labelledby="status"></progress>
+  <a id="skip" href="https://glenang.com/landing-page">To Web Portfolio</a>
+</div>
+<output id="stats" hidden></output>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
